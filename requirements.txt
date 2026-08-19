@@ -1,4 +1,6 @@
-streamlit==1.58.0
+# Build-time only — the deployed site (docs/) is fully static and needs no Python.
 pandas==3.0.3
-plotly==6.7.0
 pyarrow==24.0.0
+# optional, for build/simplify_geojson.py:
+# topojson
+# shapely

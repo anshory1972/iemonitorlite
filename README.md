@@ -1,52 +1,67 @@
 # Indonesia Social Protection Targeting Monitor (lite)
 
-Streamlit dashboard tracking targeting accuracy (exclusion / inclusion errors)
-of Indonesia's four main social protection programs — PKH, BPNT, PBI, PIP —
-from Susenas March 2023 / 2024 / 2025.
+Dashboard tracking targeting accuracy (exclusion / inclusion errors) of
+Indonesia's four main social protection programs — PKH, BPNT, PBI, PIP — from
+Susenas March 2023 / 2024 / 2025.
 
-This is the **precomputed** version of
-[iemonitorm](https://github.com/anshory1972/iemonitorm). Instead of shipping
-survey microdata (~1.5M rows per year) and aggregating on every interaction,
-all possible aggregates are computed offline into small lookup tables:
+**Live site:** https://anshory1972.github.io/iemonitorlite/
 
-| file | contents | size |
-|---|---|---|
-| `data/errors.parquet` | weighted sums (target / recipient / EE / IE) per year × program × decile cutoff × PKH-conditionality × geography (national, 34–38 provinces, 514 districts) | ~2.3 MB |
-| `data/incidence.parquet` | % receiving by welfare decile per year × program | 120 rows |
-| `data/indonesia_adm2.geojson` | district boundaries, topology-preserving simplified (2.68 → 1.18 MB) | ~1.2 MB |
+This is a **fully static site** — plain HTML/CSS/JavaScript in [`docs/`](docs/),
+served by GitHub Pages. There is no server, no Python at runtime, nothing to
+crash, sleep, or reboot. It supersedes both the microdata-shipping Streamlit
+app ([iemonitorm](https://github.com/anshory1972/iemonitorm)) and the interim
+Streamlit version of this repo (see git history).
 
-The app's memory footprint drops from ~1–3 GB to well under 100 MB, which
-keeps it stable within Streamlit Community Cloud's resource limits. No
-household- or individual-level microdata is distributed with the app.
+## How it works
 
-## Run locally
+Every possible aggregate is precomputed offline — all combinations of
+year × program × decile cutoff × PKH-conditionality × geography (national,
+34–38 provinces, 514 districts). The browser just picks slices:
+
+| file | contents |
+|---|---|
+| `data/errors.parquet` | raw weighted sums per setting × geography (source of truth, ~2.3 MB) |
+| `docs/data/year_*.json` | display-ready EE/IE percentages and counts per setting (~560 KB/year) |
+| `docs/data/indonesia_adm2.geojson` | district boundaries, topology-preserving simplified (2.68 → 1.18 MB) |
+| `docs/vendor/plotly.min.js` | vendored Plotly.js for charts and choropleth maps |
+
+No household- or individual-level microdata is distributed with the site.
+
+## Build pipeline (offline, Python)
+
+The microdata parquets (`susmar{year}.parquet`, `susmar{year}ind.parquet`)
+live outside this repo. To rebuild after a new survey round:
 
 ```
 pip install -r requirements.txt
-streamlit run app.py
-```
-
-## Rebuild the lookup tables (new survey round)
-
-The build scripts read the microdata parquets (`susmar{year}.parquet`,
-`susmar{year}ind.parquet`) from a local path that is **not** part of this repo:
-
-```
 python build/precompute.py --rawdata <path-to-microdata> --out data
-python build/simplify_geojson.py --src <path-to-full-geojson> --out data/indonesia_adm2.geojson
-python build/verify_against_old.py --rawdata <path-to-microdata>   # equivalence check
+python build/verify_against_old.py --rawdata <path-to-microdata>
+python build/export_static.py
 ```
 
-`verify_against_old.py` replays the original in-memory pipeline against the
-lookup path across a grid of target settings and asserts exact agreement
-(values, None/NaN positions, row order) for national, province, and district
-outputs. Add the new year to `YEARS` in `build/precompute.py` and to the year
-radio + methodology block in `app.py`.
+- `precompute.py` aggregates microdata into `data/errors.parquet` + `data/incidence.parquet`
+  using expressions copied verbatim from the original dashboard.
+- `verify_against_old.py` replays the original in-memory pipeline against the
+  lookup path across a grid of target settings and asserts exact agreement.
+- `export_static.py` derives the display values (via `applib.py`, the same
+  derivation the verifier checks) into `docs/data/year_*.json`.
+- `simplify_geojson.py` (optional; needs `topojson`) regenerates the simplified
+  boundary file.
 
-## Deploy (Streamlit Community Cloud)
+For a new year: add it to `YEARS` in `build/precompute.py` and
+`build/export_static.py`, the year radio in `docs/index.html`, and
+`METHOD_VARS` in `docs/app.js`.
 
-share.streamlit.io → **New app** → repository `anshory1972/iemonitorlite`,
-branch `main`, main file `app.py` → Deploy.
+## Local preview
+
+```
+python -m http.server 8600 --directory docs
+```
+
+## Deploy
+
+GitHub Pages serves the `docs/` folder of `main`. Pushing to `main` is the
+deployment — no other step needed.
 
 ## Contact
 

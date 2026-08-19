@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia Social Protection Targeting Monitor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="layout">
+
+<aside id="sidebar">
+  <div class="brand">
+    <img src="assets/den_logo.png" alt="DEN logo">
+    <div>
+      <div class="org">Dewan Ekonomi Nasional</div>
+      <div class="app">Indonesia Social Protection<br>Targeting Monitor</div>
+    </div>
+  </div>
+  <hr>
+  <div class="section-title">Target Settings</div>
+
+  <div class="prog-label">PKH (Cash Transfer)</div>
+  <div class="slider-row">
+    <input type="range" id="sl-pkh" min="1" max="10" step="1" value="4">
+    <span class="slider-val" id="sl-pkh-val">4</span>
+  </div>
+  <div class="slider-caption">Bottom decile — households in decile 1 up to this value are PKH targets</div>
+  <label class="checkbox-row">
+    <input type="checkbox" id="cb-cond" checked>
+    <span>Require household conditionality<br>
+      <span class="slider-caption">Household must have: child ≤5, school-enrolled member (SD–SMA), or elderly &gt;60</span></span>
+  </label>
+
+  <div class="prog-label">BPNT (Food Voucher)</div>
+  <div class="slider-row">
+    <input type="range" id="sl-bpnt" min="1" max="10" step="1" value="5">
+    <span class="slider-val" id="sl-bpnt-val">5</span>
+  </div>
+  <div class="slider-caption">Bottom decile</div>
+
+  <div class="prog-label">PBI (Health Insurance)</div>
+  <div class="slider-row">
+    <input type="range" id="sl-pbi" min="1" max="10" step="1" value="5">
+    <span class="slider-val" id="sl-pbi-val">5</span>
+  </div>
+  <div class="slider-caption">Bottom decile</div>
+
+  <div class="prog-label">PIP (School Assistance)</div>
+  <div class="slider-row">
+    <input type="range" id="sl-pip" min="1" max="10" step="1" value="4">
+    <span class="slider-val" id="sl-pip-val">4</span>
+  </div>
+  <div class="slider-caption">Bottom decile — target: school-aged individuals (pip_age=1) in selected deciles</div>
+
+  <hr>
+  <div class="year-caption" id="sidebar-year">March 2025</div>
+  <div class="contact">For inquiry, contact us at<br>arief.yusuf@dewanekonomi.go.id</div>
+</aside>
+
+<main id="main">
+  <div id="header">
+    <img src="assets/den_logo.png" alt="DEN logo">
+    <div>
+      <div class="title">Indonesia Social Protection Targeting Monitor <span class="beta">BETA</span></div>
+      <div class="org">Dewan Ekonomi Nasional</div>
+    </div>
+  </div>
+
+  <div id="year-row">
+    <div class="radio-group" id="year-radio">
+      <label><input type="radio" name="year" value="2025" checked>March 2025</label>
+      <label><input type="radio" name="year" value="2024">March 2024</label>
+      <label><input type="radio" name="year" value="2023">March 2023</label>
+    </div>
+    <div id="nat-label"><span class="flag"></span>National</div>
+  </div>
+
+  <div class="nat-grid" id="nat-grid"></div>
+
+  <div id="legend-line">
+    <span class="muted"><strong>EE</strong> = Exclusion Error or under-coverage (eligible but not receiving).
+    <strong>IE</strong> = Inclusion Error or leakage (receiving but not eligible).</span><br>
+    <span class="gold" id="target-line"></span>
+  </div>
+
+  <hr class="gold">
+
+  <nav id="tabbar">
+    <button data-tab="incid" class="active">📊 Incidences</button>
+    <button data-tab="prov">🏙️ Province</button>
+    <button data-tab="dist">🗂️ District</button>
+    <button data-tab="map">🗺️ Map</button>
+    <button data-tab="method">📖 Methodology &amp; Data</button>
+  </nav>
+
+  <section id="tab-incid" class="tab-panel active">
+    <div class="caption">Share of population receiving each program by welfare decile — national. Target settings in the sidebar do not apply here.</div>
+    <hr class="thin">
+    <div class="chart-grid-2">
+      <div id="incid-pkh" class="chart"></div>
+      <div id="incid-bpnt" class="chart"></div>
+      <div id="incid-pbi" class="chart"></div>
+      <div id="incid-pip" class="chart"></div>
+    </div>
+  </section>
+
+  <section id="tab-prov" class="tab-panel">
+    <div class="controls-row">
+      <div class="control">
+        <label class="ctl-label">Program</label>
+        <div class="radio-group" id="prov-prog-radio">
+          <label><input type="radio" name="provprog" value="PKH" checked>PKH</label>
+          <label><input type="radio" name="provprog" value="BPNT">BPNT</label>
+          <label><input type="radio" name="provprog" value="PBI">PBI</label>
+          <label><input type="radio" name="provprog" value="PIP">PIP</label>
+        </div>
+      </div>
+    </div>
+    <div class="chart-grid-2">
+      <div id="prov-ee-chart" class="chart"></div>
+      <div id="prov-ie-chart" class="chart"></div>
+    </div>
+    <div class="tbl-title">Exclusion Error — EE (%)</div>
+    <div class="tbl-wrap"><table class="df" id="prov-ee-table"></table></div>
+    <div class="tbl-title">Inclusion Error — IE (%)</div>
+    <div class="tbl-wrap"><table class="df" id="prov-ie-table"></table></div>
+  </section>
+
+  <section id="tab-dist" class="tab-panel">
+    <div class="controls-row">
+      <div class="control">
+        <label class="ctl-label" for="dist-prov-sel">Filter by Province</label>
+        <select id="dist-prov-sel"></select>
+      </div>
+      <div class="control">
+        <label class="ctl-label" for="dist-search">Search district name</label>
+        <input type="text" id="dist-search" placeholder="e.g. Bandung">
+      </div>
+    </div>
+    <div class="tbl-wrap"><table class="df" id="dist-table"></table></div>
+    <div class="caption" id="dist-unmapped-note"></div>
+  </section>
+
+  <section id="tab-map" class="tab-panel">
+    <div class="map-tip">🔄 For a better map experience, rotate your phone to <strong>landscape</strong> mode.</div>
+    <div class="controls-row">
+      <div class="control">
+        <label class="ctl-label">Program</label>
+        <div class="radio-group" id="map-prog-radio">
+          <label><input type="radio" name="mapprog" value="PKH" checked>PKH</label>
+          <label><input type="radio" name="mapprog" value="BPNT">BPNT</label>
+          <label><input type="radio" name="mapprog" value="PBI">PBI</label>
+          <label><input type="radio" name="mapprog" value="PIP">PIP</label>
+        </div>
+      </div>
+      <div class="control">
+        <label class="ctl-label">Error type</label>
+        <div class="radio-group" id="map-err-radio">
+          <label><input type="radio" name="maperr" value="EE" checked>EE</label>
+          <label><input type="radio" name="maperr" value="IE">IE</label>
+        </div>
+      </div>
+      <div class="control">
+        <label class="ctl-label" for="map-prov-sel">Zoom to Province</label>
+        <select id="map-prov-sel"></select>
+      </div>
+    </div>
+    <div id="map-pct" class="chart"></div>
+    <div id="map-cnt" class="chart" style="margin-top:0.8rem"></div>
+    <details class="expander" id="map-unmapped" style="display:none">
+      <summary id="map-unmapped-summary"></summary>
+      <div class="exp-body tbl-wrap"><table class="df" id="map-unmapped-table"></table></div>
+    </details>
+  </section>
+
+  <section id="tab-method" class="tab-panel">
+    <div id="method-content"></div>
+    <footer class="app-footer">
+      Dashboard developed for the National Economic Council (Dewan Ekonomi Nasional).
+      Source code and methodology based on Susenas Maret processing scripts.
+      All figures are precomputed from Susenas microdata; this page is fully static and contains no microdata.
+    </footer>
+  </section>
+
+  <div id="loading">Loading data…</div>
+</main>
+
+</div>
+<script src="vendor/plotly.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
