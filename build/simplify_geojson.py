@@ -4,7 +4,7 @@ Shared borders are simplified identically (topojson arcs), so districts do not
 develop slivers or gaps. Coordinates are rounded to 4 decimals (~11 m).
 
 Usage:
-    python build/simplify_geojson.py --src C:/WORK/ieedashboardm/data/indonesia_adm2.geojson \
+    python build/simplify_geojson.py --src data/indonesia_adm2_full.geojson \
         --out data/indonesia_adm2.geojson --epsilon 0.01
 
 Requires build-time deps: pip install topojson shapely
@@ -26,7 +26,7 @@ def round_coords(obj, ndigits=4):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=r"C:\WORK\ieedashboardm\data\indonesia_adm2.geojson")
+    ap.add_argument("--src", default="data/indonesia_adm2_full.geojson")
     ap.add_argument("--out", default="data/indonesia_adm2.geojson")
     ap.add_argument("--epsilon", type=float, default=0.01)
     args = ap.parse_args()

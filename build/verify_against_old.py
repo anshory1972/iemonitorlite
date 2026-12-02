@@ -8,7 +8,7 @@ Runs 3 years x (default settings + N seeded-random settings) and asserts
 national dict, province frame, district frame, and incidence all match,
 including None/NaN positions and row order.
 
-Usage:  python build/verify_against_old.py --rawdata C:/WORK/ieedashboardm/rawdata
+Usage:  python build/verify_against_old.py   (reads rawdata/, built by prep/run_prep.ps1)
 """
 import argparse
 import random
@@ -175,7 +175,7 @@ def compare_frames(old, new, label):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rawdata", default=r"C:\WORK\ieedashboardm\rawdata")
+    ap.add_argument("--rawdata", default=str(Path(__file__).resolve().parents[1] / "rawdata"))
     ap.add_argument("--n-random", type=int, default=20)
     args = ap.parse_args()
     raw = Path(args.rawdata)

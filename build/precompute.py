@@ -12,7 +12,7 @@ app.py (ieedashboardm) so the stored numbers come from the exact same code
 path the live dashboard used.
 
 Usage:
-    python build/precompute.py --rawdata C:/WORK/ieedashboardm/rawdata --out data
+    python build/precompute.py        (reads rawdata/, built by prep/run_prep.ps1)
 """
 import argparse
 from pathlib import Path
@@ -136,7 +136,7 @@ def build_incidence(hh, ind, year):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rawdata", default=r"C:\WORK\ieedashboardm\rawdata")
+    ap.add_argument("--rawdata", default=str(Path(__file__).resolve().parents[1] / "rawdata"))
     ap.add_argument("--out", default="data")
     args = ap.parse_args()
     raw = Path(args.rawdata)
