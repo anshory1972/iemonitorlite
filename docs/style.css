@@ -162,6 +162,12 @@ details.expander[open] > summary { border-bottom: 1px solid #eef1f7; }
     border: 1px solid var(--border); padding: 0.3rem 0.6rem; font-size: 0.82rem; text-align: left;
 }
 #tab-method table th { background: var(--den-light); }
+#tab-method table.varmat { font-size: 0.85rem; }
+#tab-method table.varmat td:nth-child(n+3),
+#tab-method table.varmat th:nth-child(n+3) { text-align: center; white-space: nowrap; }
+#tab-method table.varmat th.yr-active { background: var(--den-navy); color: #fff; }
+#tab-method table.varmat td.yr-active { background: #eaf1fb; font-weight: 600; }
+.tbl-note { font-size: 0.82rem; color: #5a6478; margin: 0.35rem 0 0; }
 #tab-method code { background: #f0f4f8; border-radius: 3px; padding: 0.05rem 0.3rem; font-size: 0.85em; }
 .formula { text-align: center; margin: 0.8rem 0; font-size: 1.02rem; font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-style: italic; }
 .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 0.25rem; }
