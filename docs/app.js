@@ -9,7 +9,7 @@ const PROGRAMS = ["PKH", "BPNT", "PBI", "PIP"];
 
 const state = {
   year: "2025",
-  pkh: 4, cond: true, bpnt: 5, pbi: 5, pip: 4,
+  pkh: 4, cond: true, bpnt: 4, pbi: 5, pip: 4,
   provProg: "PKH",
   distProv: "All", distSearch: "",
   mapProg: "PKH", mapErr: "EE", mapProv: "All",
@@ -458,8 +458,8 @@ decile cut-offs. Decile 1 = poorest 10%; Decile 10 = richest 10%.</p>
 <p><strong>PKH — Program Keluarga Harapan (Conditional Cash Transfer)</strong></p>
 <p>A household is flagged as a PKH target if it falls within the selected welfare decile
 threshold <strong>and</strong> (optionally) satisfies the PKH component eligibility
-(<code>comp_pkh</code>): child aged ≤ 5, school-enrolled member at SD–SMA (school level 1–17),
-or elderly member aged &gt; 60. The sidebar checkbox enables or disables this demographic condition.</p>
+(<code>comp_pkh</code>): child aged ≤ 5, school-enrolled member at SD–SMA (school level 1–17)
+aged ≤ 21, or elderly member aged &gt; 60. The sidebar checkbox enables or disables this demographic condition.</p>
 <p>Receipt flag: <code>receive_pkh = 1</code> if <code>${v.pkh}</code> = 1 (received PKH last year).</p>
 <hr>
 <p><strong>BPNT — Bantuan Pangan Non Tunai (Food Voucher)</strong></p>
@@ -502,7 +502,7 @@ R<sub>i</sub> ∈ {0,1} the receipt indicator for individual or household i.</p>
 The defaults below reflect the programmes' stated targeting criteria:</p>
 <table><tr><th>Program</th><th>Default decile threshold</th><th>Additional condition</th></tr>
 <tr><td>PKH</td><td>Bottom 40% (decile ≤ 4)</td><td><code>comp_pkh = 1</code> (enabled by default)</td></tr>
-<tr><td>BPNT</td><td>Bottom 50% (decile ≤ 5)</td><td>None</td></tr>
+<tr><td>BPNT</td><td>Bottom 40% (decile ≤ 4), as in the latest Kepmensos</td><td>None</td></tr>
 <tr><td>PBI</td><td>Bottom 50% (decile ≤ 5)</td><td>None</td></tr>
 <tr><td>PIP</td><td>Bottom 40% (decile ≤ 4)</td><td><code>pip_age = 1</code> (age 6–27, always applied)</td></tr>
 </table>

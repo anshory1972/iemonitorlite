@@ -41,7 +41,8 @@ save `rawind'
 /* PKH eligibility: household has a child under 5, a school-age pupil, or an elderly member */
 use `rawind', clear
 generate under_5= ($age<=5)
-generate sd_sma= ($atschool==2 & inrange($schlevel,1,17))
+/* PKH school component: pupil at SD-SMA level, aged 21 or under (PKH rule) */
+generate sd_sma= ($atschool==2 & inrange($schlevel,1,17) & $age<=21)
 generate lansia=($age>60 & $age!=. )
 egen tot_under_5=total(under_5), by($hhid)
 egen tot_sd_sma=total(sd_sma), by($hhid)
