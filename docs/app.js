@@ -376,25 +376,28 @@ const METHOD_VARS = {
           hh: "~342,000", ind: "~1.22 million" },
   2025: { pkh: "R2002", bpnt: "R2006A2–A5", pip: "R619", sch1: "R611", sch2: "R613",
           hh: "~343,000", ind: "~1.17 million" },
+  2026: { pkh: "R2002", bpnt: "R2006A2–A5", pip: "R619", sch1: "R610", sch2: "R612",
+          hh: "~354,000", ind: "~1.19 million" },
 };
 
 // Susenas variable codes by survey year. 2023 and 2024 share the questionnaire
-// numbering; the 2025 wave renumbered the social-protection and education blocks.
+// numbering; the 2025 wave renumbered the social-protection and education blocks;
+// the 2026 wave moved the education block back by one (R611/R613 -> R610/R612).
 const VAR_ROWS = [
-  ["Nominal household expenditure per capita", "Blok 4.3",  "KAPITA",     "KAPITA",     "KAPITA"],
-  ["Household sampling weight",                "Blok 4.3",  "WERT",       "WERT",       "WERT"],
-  ["Individual sampling weight (HH file)",     "Blok 4.3",  "WEIND",      "WEIND",      "WEIND"],
-  ["Person sampling weight (individual file)", "KOR IND",   "FWT",        "FWT",        "FWT"],
-  ["Received PKH last year",                   "KOR RT",    "R2203",      "R2203",      "R2002"],
+  ["Nominal household expenditure per capita", "Blok 4.3",  "KAPITA",     "KAPITA",     "KAPITA",     "KAPITA"],
+  ["Household sampling weight",                "Blok 4.3",  "WERT",       "WERT",       "WERT",       "WERT"],
+  ["Individual sampling weight (HH file)",     "Blok 4.3",  "WEIND",      "WEIND",      "WEIND",      "WEIND"],
+  ["Person sampling weight (individual file)", "KOR IND",   "FWT",        "FWT",        "FWT",        "FWT"],
+  ["Received PKH last year",                   "KOR RT",    "R2203",      "R2203",      "R2002",      "R2002"],
   ["Received BPNT (Jan this year / Oct–Dec last year)", "KOR RT",
-                                                            "R2208A2–A5", "R2208A2–A5", "R2006A2–A5"],
-  ["Received PBI health insurance subsidy",    "KOR IND",   "R1101_A",    "R1101_A",    "R1101_A"],
-  ["Received PIP school assistance",           "KOR IND",   "R616",       "R616",       "R619"],
-  ["Age",                                      "KOR IND",   "R407",       "R407",       "R407"],
-  ["Currently in school",                      "KOR IND",   "R610",       "R610",       "R611"],
-  ["Highest school level attended",            "KOR IND",   "R612",       "R612",       "R613"],
+                                                            "R2208A2–A5", "R2208A2–A5", "R2006A2–A5", "R2006A2–A5"],
+  ["Received PBI health insurance subsidy",    "KOR IND",   "R1101_A",    "R1101_A",    "R1101_A",    "R1101_A"],
+  ["Received PIP school assistance",           "KOR IND",   "R616",       "R616",       "R619",       "R619"],
+  ["Age",                                      "KOR IND",   "R407",       "R407",       "R407",       "R407"],
+  ["Currently in school",                      "KOR IND",   "R610",       "R610",       "R611",       "R610"],
+  ["Highest school level attended",            "KOR IND",   "R612",       "R612",       "R613",       "R612"],
 ];
-const VAR_YEARS = [2023, 2024, 2025];
+const VAR_YEARS = [2023, 2024, 2025, 2026];
 
 function varTable(year) {
   const hi = (y) => (Number(y) === Number(year) ? ' class="yr-active"' : "");
@@ -435,7 +438,7 @@ protection programs. This dashboard is part of that monitoring effort, tracking
 <ul><li>Household file: ${v.hh} households</li><li>Individual file: ${v.ind} individuals</li></ul>
 <p><strong>Key variables used:</strong></p>
 ${varTable(y)}
-<p class="tbl-note"><em>Codes shaded in blue are those used for the year currently selected in the sidebar. The 2025 wave renumbered the social-protection (R22xx → R20xx) and education (R610/R612 → R611/R613, R616 → R619) blocks; 2023 and 2024 share the same numbering.</em></p>
+<p class="tbl-note"><em>Codes shaded in blue are those used for the year currently selected in the sidebar. The 2025 wave renumbered the social-protection (R22xx → R20xx) and education (R610/R612 → R611/R613, R616 → R619) blocks; 2023 and 2024 share the same numbering. The 2026 wave moved school participation and school level back to R610/R612; in 2026, R613 is grade/class.</em></p>
 <p><em>Note: this dashboard is served entirely from precomputed aggregates; no
 household- or individual-level microdata is distributed with it.</em></p>
 </div></details>

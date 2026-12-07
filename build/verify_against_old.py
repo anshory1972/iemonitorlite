@@ -193,7 +193,7 @@ def main():
             bpnt_decile=rng.randint(1, 10), pbi_decile=rng.randint(1, 10),
             pip_decile=rng.randint(1, 10)))
 
-    for year in ["2023", "2024", "2025"]:
+    for year in ["2023", "2024", "2025", "2026"]:
         hh = pd.read_parquet(raw / f"susmar{year}.parquet")
         hh["pcode"] = "ID" + hh["prov"].astype(str).str.zfill(2) + hh["kab"].astype(str).str.zfill(2)
         ind = pd.read_parquet(raw / f"susmar{year}ind.parquet")

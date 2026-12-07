@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-YEARS = ["2023", "2024", "2025"]
+YEARS = ["2023", "2024", "2025", "2026"]
 CUTOFFS = range(1, 11)
 
 HH_KEYS_PROV = ["prov", "provname"]

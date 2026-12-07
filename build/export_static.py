@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import applib
 
-YEARS = ["2025", "2024", "2023"]
+YEARS = ["2026", "2025", "2024", "2023"]
 CUTOFFS = range(1, 11)
 
 
